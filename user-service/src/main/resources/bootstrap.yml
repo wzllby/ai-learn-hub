@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: user-service
+  cloud:
+    nacos:
+      server-addr: 39.103.70.164:8848  # Nacos地址
+      username: nacos
+      password: nacos
+      discovery:
+        namespace: public  # 命名空间
+        group: DEFAULT_GROUP  # 默认分组

@@ -21,6 +21,8 @@ public enum  ResultCode {
     USER_NOT_EXIST(1001, "用户不存在"),
     PASSWORD_ERROR(1002, "密码错误"),
     USER_ALREADY_EXIST(1003, "用户已存在"),
+    TENANT_NOT_FOUND(1004, "租户不存在"),
+    PARAM_ERROR(1005, "参数错误"),
 
     // AI相关 2xxx
     AI_SERVICE_ERROR(2001, "AI服务异常"),

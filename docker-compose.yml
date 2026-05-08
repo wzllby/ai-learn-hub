@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # Nacos 注册中心 + 配置中心
   nacos:
@@ -19,3 +17,38 @@ services:
     volumes:
       - ./docker-data/nacos/logs:/home/nacos/logs
     restart: unless-stopped
+    networks:
+      - ailearn-net
+
+    # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: ailearn-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_USER=ailearn
+      - MYSQL_PASSWORD=ailearn
+      - TZ=Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker-data/mysql/data:/var/lib/mysql
+      - ./docker-data/mysql/conf:/etc/mysql/conf.d
+      - ./docker-data/mysql/logs:/var/log/mysql
+    command:
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+08:00
+    restart: unless-stopped
+    networks:
+      - ailearn-net
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  ailearn-net:
+    driver: bridge
